@@ -17,11 +17,15 @@ st.set_page_config(
 # -------------------- Styling --------------------
 st.markdown("""
 <style>
-.main {background-color: #f7f9fc;}
-.block-container {padding-top: 1.5rem; padding-bottom: 2rem;}
+.block-container {padding-top: 4rem; padding-bottom: 2rem;}
 [data-testid="stMetric"] {
-    background: white; padding: 16px; border-radius: 12px;
-    border: 1px solid #e8edf5;
+    background: rgba(128,128,128,0.08); padding: 16px; border-radius: 12px;
+    border: 1px solid rgba(128,128,128,0.25);
+}
+[data-testid="stMetricValue"] {font-size: 1.6rem;}
+[data-testid="stMetricValue"] * {
+    white-space: normal !important; overflow: visible !important;
+    text-overflow: clip !important;
 }
 .hero {
     padding: 25px; border-radius: 16px;
@@ -30,7 +34,6 @@ st.markdown("""
 }
 .hero h1 {color: white; margin-bottom: 5px;}
 .hero p {color: #e5f4fa; margin-bottom: 0;}
-.small-note {color: #64748b; font-size: 0.9rem;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -337,10 +340,10 @@ elif page == "Research Findings":
     st.markdown("### Claims supported by the experiments")
     if claims_text:
         for line in claims_text.splitlines():
-            if "SUPPORTED" in line:
-                st.success(line)
-            elif "NOT SUPPORTED" in line:
+            if line.startswith("NOT"):
                 st.warning(line)
+            elif line.startswith("SUPPORTED"):
+                st.success(line)
             else:
                 st.write(line)
     else:
